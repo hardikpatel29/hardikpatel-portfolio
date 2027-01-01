@@ -15,7 +15,7 @@
     body{position:relative;background:var(--bg);color:var(--fg);font:400 17px/1.55 'Space Grotesk',system-ui,sans-serif;overflow-x:hidden}
     :where(a){color:inherit}:where(button){font:inherit;color:inherit;background:none;border:0;cursor:pointer}
     :focus-visible{outline:2px solid var(--acc);outline-offset:3px}
-    section{max-width:1120px;margin:auto;padding:80px 20px}
+    section{max-width:1120px;margin:auto;padding:80px 20px;overflow-x:clip}
     h1,h2,h3{line-height:.95;letter-spacing:-.035em}
     h2{font-size:clamp(2.4rem,6vw,4.4rem);margin-bottom:28px}
     p.m,.m{color:var(--mute)}
@@ -44,7 +44,7 @@
     .big{font-size:1.55rem;line-height:1.35}
     #heroPhoto{position:absolute;left:0;top:0;margin-top:0;z-index:5;pointer-events:none;transform-origin:center center;will-change:transform}
     .mono-ghost{visibility:hidden}
-    @media(max-width:960px){.about{grid-template-columns:1fr;text-align:left}.about-slot{max-width:260px}}
+    @media(max-width:960px){.about{grid-template-columns:1fr;text-align:left}.about-slot{display:none}.mono-ghost{visibility:visible}#heroPhoto{display:none}}
     .cta{display:inline-block;margin-top:20px;padding:11px 18px;border-radius:8px;background:var(--fg);color:var(--bg);text-decoration:none;font-weight:700}
     .folders{display:grid;grid-template-columns:repeat(auto-fit,minmax(235px,1fr));gap:44px 18px;padding-top:30px;align-items:start}
     .folder-wrap{position:relative;width:100%}
@@ -131,7 +131,7 @@
     .pane{font-size:.95rem}.pane p{margin:10px 0}.pane small{display:block;color:#a19e9b;font-size:.78rem}
     #menu .item{font-size:1rem;padding:8px 0;border-top:1px solid #ffffff17}
     .who{display:flex;gap:12px;align-items:center}.who>b{width:46px;height:46px;border-radius:14px;background:#c8f169;color:#000;display:grid;place-items:center}
-    #role{position:relative;z-index:1;font-size:clamp(2.4rem,8.5vw,6.4rem);min-height:2.1em;display:flex;align-items:flex-end;justify-content:center;margin-top:auto}
+    #role{position:relative;z-index:1;font-size:clamp(2.05rem,8.2vw,6.4rem);min-height:2.1em;display:flex;align-items:flex-end;justify-content:center;margin-top:auto;max-width:100%}
     #role span{display:inline-flex;flex-direction:column;align-items:center}
     #role .rl{display:flex;justify-content:center;flex-wrap:wrap;line-height:1}
     #role .slot-col{display:inline-block;height:1em;overflow:hidden;line-height:1}
@@ -193,8 +193,8 @@
     .connect-status{font-size:.85rem;color:var(--acc);min-height:1.2em}
     @media(max-width:820px){.connect-grid{grid-template-columns:1fr;padding:22px}}
   </style>
-  <script type="module" crossorigin src="/assets/index-xBtzK1Jf.js"></script>
-  <link rel="stylesheet" crossorigin href="/assets/index-CZXi1Vra.css">
+  <script type="module" crossorigin src="./assets/index-Ditt1ikY.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-BO19kDaC.css">
 </head>
 <body>
 
@@ -213,13 +213,13 @@
 
 <section class="hero" data-name="Hardik">
   <h1 id="role" aria-label="Growth Strategist, Product Manager, Associate Product Manager, Technical Product Manager"><span aria-hidden="true">GROWTH<br>STRATEGIST</span></h1>
-  <div class="mono mono-ghost" id="heroSlot" aria-hidden="true"><img src="/profile.jpg" alt=""></div>
+  <div class="mono mono-ghost" id="heroSlot" aria-hidden="true"><img src="./profile.jpg" alt="Hardik Patel"></div>
   <div class="side l"><p>I turn messy user problems into decisions worth shipping.</p><span class="m">Research, prioritise, ship, measure.</span></div>
   <div class="side r"><a href="https://playmindle.com" target="_blank" rel="noopener"><b>Live</b><span>Mindle, a daily thinking game</span></a><a href="#experience"><b>5 → 40+</b><span>teams at Code Kumbh hackathon</span></a><a href="#work"><b>98.7%</b><span>YOLOv11 mAP50 at DRDO SAG</span></a></div>
   <div class="foot"><span>©2026</span><span>{ research, decide, ship }</span></div>
 </section>
 
-<div class="mono" id="heroPhoto"><img src="/profile.jpg" alt="Hardik Patel"></div>
+<div class="mono" id="heroPhoto"><img src="./profile.jpg" alt="Hardik Patel"></div>
 
 <section id="about" class="about" data-name="About">
   <div class="about-l">
@@ -395,27 +395,27 @@ if(intro){
  }
 }
 const mindleSlides=[
- ['/Mindle%20Main.png','Home'],
- ['/Mindle%201.png','Prompt 01'],
- ['/Mindle%202.png','Prompt 02'],
- ['/Mindle%204.png','Outcome'],
- ['/Mindle%20numbers.png','10-Day Numbers']
+ ['./Mindle%20Main.png','Home'],
+ ['./Mindle%201.png','Prompt 01'],
+ ['./Mindle%202.png','Prompt 02'],
+ ['./Mindle%204.png','Outcome'],
+ ['./Mindle%20numbers.png','10-Day Numbers']
 ];
 const drdoSlides=[
- ['/DRDO1.jpg','Evaluation 01'],
- ['/DRDO2.jpg','Evaluation 02'],
- ['/DRDO3.jpg','Evaluation 03']
+ ['./DRDO1.jpg','Evaluation 01'],
+ ['./DRDO2.jpg','Evaluation 02'],
+ ['./DRDO3.jpg','Evaluation 03']
 ];
 const mknSlides=[
- ['/MKN%205.jpg','14L+ Monthly Views · 94% Non-Followers'],
- ['/MKN%202.jpg','1.42M Views · Overthink'],
- ['/MKN%203.jpg','714K Views · 27.3% Skip Rate'],
- ['/MKN%201.jpg','625K Views · 20s Avg Watch'],
- ['/MKN%204.jpg','216K Views · 384 Follows']
+ ['./MKN%205.jpg','14L+ Monthly Views · 94% Non-Followers'],
+ ['./MKN%202.jpg','1.42M Views · Overthink'],
+ ['./MKN%203.jpg','714K Views · 27.3% Skip Rate'],
+ ['./MKN%201.jpg','625K Views · 20s Avg Watch'],
+ ['./MKN%204.jpg','216K Views · 384 Follows']
 ];
 const baccaSlides=[
- ['/bacca-ooh.jpg','Original OOH Concept · Metro Ad'],
- ['/bacca-stats.png','LinkedIn Discovery · 978 Impressions (83% Out-of-Network)']
+ ['./bacca-ooh.jpg','Original OOH Concept · Metro Ad'],
+ ['./bacca-stats.png','LinkedIn Discovery · 978 Impressions (83% Out-of-Network)']
 ];
 const cylHTML=`<div class="cyl-stage" id="cylStage">
  <div class="cyl-wrap"><div class="cyl-ring" id="cylRing"></div></div>
@@ -569,9 +569,9 @@ const work=[
 ['Case Studies','4 product & strategy studies',null],
 ['DarkLens','Explainable AI · Dark patterns',null]];
 const folderThumbs=[
- ['/Mindle%201.png','/Mindle%20Main.png','/Mindle%20numbers.png'],
- ['/DRDO1.jpg','/DRDO2.jpg','/DRDO3.jpg'],
- ['/MKN%205.jpg','/MKN%202.jpg','/MKN%203.jpg'],
+ ['./Mindle%201.png','./Mindle%20Main.png','./Mindle%20numbers.png'],
+ ['./DRDO1.jpg','./DRDO2.jpg','./DRDO3.jpg'],
+ ['./MKN%205.jpg','./MKN%202.jpg','./MKN%203.jpg'],
  null,
  null
 ];

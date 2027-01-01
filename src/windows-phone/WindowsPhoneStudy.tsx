@@ -224,7 +224,7 @@ export default function WindowsPhoneStudy({
                     aria-hidden="true"
                   />
                   <img
-                    src="/wp-hero.jpg"
+                    src="./wp-hero.jpg"
                     alt="Windows Phone comeback question: Bring it back or let it rest?"
                     className="w-full h-auto block object-cover"
                   />

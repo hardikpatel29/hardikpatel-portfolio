@@ -31,36 +31,36 @@ export default function ExperienceExhibition() {
     mindle: {
       wrapClass: 'md:col-start-1 md:col-span-4 md:row-start-1',
       blockClass: 'h-[195px] sm:h-[215px]',
-      figClass: 'w-24 sm:w-28 absolute -left-2 bottom-2',
+      figClass: 'w-24 sm:w-28 absolute left-2 md:-left-2 bottom-2',
     },
     'main-kavi-nahi': {
       wrapClass: 'md:col-start-5 md:col-span-4 md:row-start-1',
       blockClass: 'h-[195px] sm:h-[215px]',
-      figClass: 'w-24 sm:w-28 absolute right-4 -top-14',
+      figClass: 'w-20 sm:w-24 md:w-28 absolute right-4 top-3 md:-top-14',
       invertFig: true,
     },
     drdo: {
       wrapClass: 'md:col-start-9 md:col-span-4 md:row-start-1',
-      blockClass: 'h-[195px] sm:h-[215px] rotate-[28deg] scale-[0.82]',
-      figClass: 'w-24 sm:w-28 absolute -left-4 -bottom-10 -rotate-[28deg]',
+      blockClass: 'h-[195px] sm:h-[215px] md:rotate-[28deg] md:scale-[0.82]',
+      figClass: 'w-20 sm:w-24 md:w-28 absolute left-3 bottom-2 md:-left-4 md:-bottom-10 md:-rotate-[28deg]',
       invertFig: true,
     },
     'code-kumbh': {
       wrapClass: 'md:col-start-5 md:col-span-4 md:row-start-2',
       blockClass: 'h-[195px] sm:h-[215px]',
-      figClass: 'w-28 sm:w-32 absolute left-1/2 -translate-x-1/2 -top-12',
+      figClass: 'w-24 sm:w-28 md:w-32 absolute left-1/2 -translate-x-1/2 top-4 md:-top-12',
       invertFig: true,
     },
     tedx: {
       wrapClass: 'md:col-start-1 md:col-span-4 md:row-start-2',
       blockClass: 'h-[195px] sm:h-[215px]',
-      figClass: 'w-24 sm:w-28 absolute -left-8 top-4',
+      figClass: 'w-20 sm:w-24 md:w-28 absolute left-3 md:-left-8 top-4',
       invertFig: true,
     },
     sports: {
       wrapClass: 'md:col-start-9 md:col-span-4 md:row-start-2',
       blockClass: 'h-[195px] sm:h-[215px]',
-      figClass: 'w-28 sm:w-32 absolute right-6 bottom-1',
+      figClass: 'w-24 sm:w-28 md:w-32 absolute right-4 md:right-6 bottom-1',
     },
   };
 

@@ -15,7 +15,7 @@ export function SilhouetteFigure({
   invert?: boolean;
 }) {
   const reduce = useReducedMotion();
-  const colorClass = invert ? 'text-white' : 'text-black';
+  const colorClass = invert ? 'text-black md:text-white' : 'text-black';
 
   switch (id) {
     /* 01 — Mindle: Person seated at desk, typing / leaning subtly */
