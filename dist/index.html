@@ -1,0 +1,779 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Hardik Patel, Associate Product Manager</title>
+  <meta name="description" content="Portfolio of Hardik Patel, an aspiring Associate Product Manager. Monochrome single page with a Dynamic Island menu, folder-style case studies and an interactive dot footer.">
+  <meta name="claude:search" content="Portfolio of Hardik Patel, an aspiring Associate Product Manager. Monochrome single page with a Dynamic Island menu, folder-style case studies and an interactive dot footer.">
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Caveat:wght@500&display=swap" rel="stylesheet">
+  <style>
+    :root{--bg:#161515;--card:#232121;--fg:#f5f5f3;--mute:#a19e9b;--line:#ffffff1a;--acc:#c8f169;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+    @media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark}}
+    :root[data-theme=light]{--bg:#f5f5f3;--card:#e8e7e3;--fg:#161515;--mute:#5d5a57;--line:#0000001f}
+    :where(*){box-sizing:border-box;margin:0}html{scroll-behavior:smooth;scroll-padding-top:env(safe-area-inset-top,0px)}
+    body{position:relative;background:var(--bg);color:var(--fg);font:400 17px/1.55 'Space Grotesk',system-ui,sans-serif;overflow-x:hidden}
+    :where(a){color:inherit}:where(button){font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+    :focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+    section{max-width:1120px;margin:auto;padding:80px 20px}
+    h1,h2,h3{line-height:.95;letter-spacing:-.035em}
+    h2{font-size:clamp(2.4rem,6vw,4.4rem);margin-bottom:28px}
+    p.m,.m{color:var(--mute)}
+    #isle{position:fixed;z-index:20;top:0;left:50%;transform:translateX(-50%);margin-top:calc(env(safe-area-inset-top,0px) + 12px);background:#000;color:#f5f5f3;border-radius:26px;width:230px;height:46px;overflow:hidden;transition:width .45s cubic-bezier(.3,1.4,.5,1),height .45s cubic-bezier(.3,1.2,.5,1);box-shadow:0 8px 30px #0006,0 0 0 1px #ffffff14}
+    #isle.open{width:min(390px,calc(100vw - 24px));height:410px;max-height:calc(100vh - 40px);overflow-y:auto}
+    .bar{display:flex;align-items:center;gap:8px;height:46px;padding:0 8px 0 18px}
+    #label{flex:1;font-weight:700;white-space:nowrap}
+    .bar button{height:30px;min-width:34px;border-radius:15px}#more{background:#fff;color:#000}
+    #menu{padding:6px 20px 20px;visibility:hidden;opacity:0;transition:.25s}
+    .open #menu{visibility:visible;opacity:1}
+    #menu a,#menu button{display:block;padding:5px 0;text-decoration:none;font-size:1.15rem}
+    .live{color:var(--acc);font-size:.9rem;margin-top:12px}
+    .hero{min-height:100vh;min-height:100svh;display:flex;flex-direction:column;justify-content:space-between;align-items:center;text-align:center;padding-top:76px;padding-bottom:24px}
+    h1{font-size:clamp(2.5rem,9vw,6.8rem)}
+    .mono{width:min(285px,66vw);max-height:46svh;aspect-ratio:4/5;margin-top:clamp(-1rem,-1.2vw,-.5rem);z-index:2;background:linear-gradient(160deg,#eceae6,#9b9894);color:#161515;border-radius:14px;overflow:hidden;position:relative;box-shadow:0 24px 60px rgba(0,0,0,.45)}
+    .mono img{width:100%;height:100%;display:block;object-fit:cover;object-position:center 22%;filter:contrast(1.04)}
+    .foot{display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;width:100%;margin-top:28px;font-weight:700}
+    .about{display:grid;grid-template-columns:minmax(0,1fr) minmax(220px,290px) minmax(0,1.15fr);gap:clamp(24px,4vw,48px);align-items:center}
+    .about-l h2{font-size:clamp(3.2rem,6.6vw,5.6rem);margin-bottom:16px}
+    .about-role{font-size:clamp(1.2rem,2.1vw,1.65rem);font-weight:700;line-height:1.18;letter-spacing:-.02em;color:var(--fg);margin-bottom:10px}
+    .about-slot{width:100%;max-width:280px;aspect-ratio:4/5;margin:auto;border-radius:14px}
+    .about-r h3{font-size:clamp(1.45rem,2.4vw,2rem);line-height:1.1;margin-bottom:16px;color:var(--fg)}
+    .about-copy{display:flex;flex-direction:column;gap:12px;font-size:.98rem;line-height:1.6;color:var(--mute)}
+    .about-copy strong{color:var(--fg)}
+    .about-mantra{color:var(--fg);font-weight:700;letter-spacing:-.01em;margin-top:4px}
+    .big{font-size:1.55rem;line-height:1.35}
+    #heroPhoto{position:absolute;left:0;top:0;margin-top:0;z-index:5;pointer-events:none;transform-origin:center center;will-change:transform}
+    .mono-ghost{visibility:hidden}
+    @media(max-width:960px){.about{grid-template-columns:1fr;text-align:left}.about-slot{max-width:260px}}
+    .cta{display:inline-block;margin-top:20px;padding:11px 18px;border-radius:8px;background:var(--fg);color:var(--bg);text-decoration:none;font-weight:700}
+    .folders{display:grid;grid-template-columns:repeat(auto-fit,minmax(235px,1fr));gap:44px 18px;padding-top:30px;align-items:start}
+    .folder-wrap{position:relative;width:100%}
+    .folder{position:relative;height:200px;text-align:left;width:100%}
+    .folder i{position:absolute;left:14px;right:14px;top:6px;height:140px;border-radius:10px;background:#dddbd7;color:#161515;font-style:normal;font-size:.8rem;font-weight:700;padding:8px 12px;overflow:hidden;border:1px solid rgba(255,255,255,.12);transition:transform .42s cubic-bezier(.3,1.5,.5,1),opacity .28s ease}
+    .folder i.pic{padding:0;background:#161515}
+    .folder i.pic img{width:100%;height:100%;object-fit:cover;object-position:top center;display:block}
+    .folder i:nth-child(2){background:#bbb8b4}.folder i:nth-child(3){background:#8f8c88}
+    .folder .front{position:absolute;inset:44px 0 0;background:var(--card);border:1px solid var(--line);border-radius:4px 16px 16px 16px;display:flex;flex-direction:column;justify-content:flex-end;padding:18px;transition:border-color .25s ease}
+    .front::before{content:"";position:absolute;top:-17px;left:-1px;width:44%;height:17px;background:var(--card);border-radius:10px 14px 0 0}
+    .front b{font-size:1.45rem;line-height:1.15}
+    .folder:hover i:nth-child(1),.folder:focus-visible i:nth-child(1){transform:translate(-12px,-38px) rotate(-7deg)}
+    .folder:hover i:nth-child(2),.folder:focus-visible i:nth-child(2){transform:translateY(-24px)}
+    .folder:hover i:nth-child(3),.folder:focus-visible i:nth-child(3){transform:translate(12px,-10px) rotate(6deg)}
+    .folder.is-open .front{border-color:rgba(200,241,105,.55)}
+    .folder.is-open i:nth-child(1){transform:translateY(148px) rotate(-2deg) scale(.94);opacity:0}
+    .folder.is-open i:nth-child(2){transform:translateY(160px) scale(.94);opacity:0}
+    .folder.is-open i:nth-child(3){transform:translateY(172px) rotate(2deg) scale(.94);opacity:0}
+    .cs-drop{display:grid;grid-template-rows:0fr;transition:grid-template-rows .42s cubic-bezier(.22,1,.36,1)}
+    .folder-wrap.is-open .cs-drop{grid-template-rows:1fr}
+    .cs-drop-inner{overflow:hidden;padding-top:2px}
+    .cs-list{display:flex;flex-direction:column;gap:8px;padding:10px 0 4px}
+    .cs-file{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;text-align:left;padding:12px 14px;border-radius:12px;background:var(--card);border:1px solid var(--line);opacity:0;transform:translateY(-18px) scale(.97);transition:transform .42s cubic-bezier(.22,1,.36,1),opacity .32s ease,border-color .2s ease,background .2s ease}
+    .folder-wrap.is-open .cs-file{opacity:1;transform:translateY(0) scale(1)}
+    .folder-wrap.is-open .cs-file:nth-child(1){transition-delay:.05s}
+    .folder-wrap.is-open .cs-file:nth-child(2){transition-delay:.12s}
+    .folder-wrap.is-open .cs-file:nth-child(3){transition-delay:.19s}
+    .folder-wrap.is-open .cs-file:nth-child(4){transition-delay:.26s}
+    .cs-file:hover{border-color:rgba(200,241,105,.55);background:var(--bg);transform:translateX(4px)}
+    .cs-file strong{display:block;font-size:.94rem;line-height:1.2}
+    .cs-file span{display:block;font-size:.76rem;color:var(--mute);margin-top:2px}
+    .cs-file em{font-style:normal;font-size:.82rem;font-weight:700;color:var(--acc);flex:none}
+    dialog{margin:auto;width:min(1220px,96vw);max-height:92vh;overflow-y:auto;background:var(--card);color:var(--fg);border:1px solid var(--line);border-radius:22px;padding:0;box-shadow:0 36px 100px rgba(0,0,0,.75);animation:dlgIn .42s cubic-bezier(.22,1,.36,1)}
+    .dlg-inner{padding:clamp(22px,3.5vw,44px)}
+    @keyframes dlgIn{from{opacity:0;transform:translateY(20px) scale(.965)}to{opacity:1;transform:none}}
+    dialog::backdrop{background:#000d;backdrop-filter:blur(14px)}
+    dialog h3{font-size:clamp(1.85rem,4vw,2.75rem);line-height:1.02}dialog h3 em{font-style:italic;color:var(--acc)}dialog h4{margin:22px 0 4px;font-size:1.15rem}
+    .case-split{display:grid;grid-template-columns:minmax(0,1.06fr) minmax(0,.94fr);gap:clamp(22px,3vw,38px);align-items:start;margin-top:20px}
+    .case-copy{margin-top:0;display:flex;flex-direction:column;gap:12px;font-size:.98rem;line-height:1.62;color:var(--mute)}
+    .case-copy strong{color:var(--fg)}
+    .case-copy em{color:var(--fg);font-style:italic}
+    .case-link{display:inline-flex;align-items:center;gap:6px;margin-top:10px;font-size:.9rem;font-weight:700;color:var(--acc);text-decoration:none}
+    .case-link:hover{text-decoration:underline}
+    .cyl-stage{position:sticky;top:14px;margin:0;padding:22px 14px 16px;perspective:1600px;overflow:hidden;border:1px solid var(--line);border-radius:16px;background:radial-gradient(ellipse 75% 60% at 50% 48%,rgba(200,241,105,.08),rgba(15,14,14,.45) 75%);user-select:none;touch-action:pan-y}
+    .cyl-wrap{height:355px;display:grid;place-items:center;perspective:1600px}
+    .cyl-ring{position:relative;width:min(360px,74vw);height:290px;transform-style:preserve-3d;transition:transform .55s cubic-bezier(.22,1,.36,1)}
+    .cyl-face{position:absolute;inset:0;border-radius:16px;overflow:hidden;border:1px solid var(--line);background:#0f0e0e;box-shadow:0 22px 54px rgba(0,0,0,.62);display:flex;flex-direction:column;cursor:pointer;opacity:.52;filter:brightness(.72) saturate(.85);transition:transform .72s cubic-bezier(.22,1,.36,1),opacity .5s ease,filter .5s ease,border-color .35s ease,box-shadow .35s ease;will-change:transform}
+    .cyl-face.is-active{opacity:1;filter:brightness(1) saturate(1);border-color:rgba(200,241,105,.55);box-shadow:0 30px 72px rgba(0,0,0,.78),0 0 0 1px rgba(200,241,105,.28)}
+    .cyl-face img{width:100%;height:100%;object-fit:cover;display:block;pointer-events:none;transition:transform .5s cubic-bezier(.22,1,.36,1)}
+    .cyl-face.is-active:hover img{transform:scale(1.045)}
+    .cyl-face span{position:absolute;left:12px;bottom:12px;padding:5px 12px;border-radius:999px;background:rgba(15,14,14,.84);color:#f5f5f3;font-size:.76rem;font-weight:700;letter-spacing:.03em;backdrop-filter:blur(8px)}
+    .cyl-face .cyl-zoom{position:absolute;right:12px;bottom:12px;padding:5px 11px;border-radius:999px;background:rgba(200,241,105,.94);color:#161515;font-size:.72rem;font-weight:700;opacity:0;transform:translateY(4px);transition:opacity .25s ease,transform .25s ease}
+    .cyl-face.is-active:hover .cyl-zoom{opacity:1;transform:translateY(0)}
+    .cyl-ctrl{display:flex;align-items:center;justify-content:space-between;margin-top:16px;gap:10px}
+    .cyl-btns{display:flex;gap:8px}
+    .cyl-btn{padding:7px 14px;border-radius:999px;border:1px solid var(--line);font-size:.8rem;font-weight:700;color:var(--fg);transition:background .2s,color .2s,transform .2s}
+    .cyl-btn:hover{background:var(--fg);color:var(--bg);transform:translateY(-1px)}
+    .cyl-dots{display:flex;gap:6px;align-items:center}
+    .cyl-dots button{width:7px;height:7px;border-radius:999px;background:var(--line);transition:width .28s,background .28s}
+    .cyl-dots button.on{width:22px;background:var(--acc)}
+    #lightbox{margin:auto;border:0;padding:0;background:transparent;max-width:100vw;max-height:100vh;overflow:visible}
+    #lightbox::backdrop{background:rgba(10,10,10,.92);backdrop-filter:blur(12px)}
+    .lb-box{position:relative;max-width:min(1160px,94vw);max-height:92vh;display:flex;flex-direction:column;gap:12px;animation:lbZoom .32s cubic-bezier(.22,1,.36,1)}
+    @keyframes lbZoom{from{opacity:0;transform:scale(.94)}to{opacity:1;transform:scale(1)}}
+    .lb-box img{max-width:100%;max-height:80vh;object-fit:contain;border-radius:14px;border:1px solid var(--line);background:#0f0e0e;box-shadow:0 28px 80px rgba(0,0,0,.75)}
+    .lb-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;color:#f5f5f3;font-size:.9rem}
+    .lb-bar b{color:var(--acc)}
+    .cyl-face.is-portrait img{object-fit:contain;background:#0a0a0b}
+    .cyl-stage.is-portrait .cyl-wrap{height:470px}
+    .cyl-stage.is-portrait .cyl-ring{width:min(250px,64vw);height:425px}
+    @media(max-width:900px){.case-split{grid-template-columns:1fr}.cyl-stage{position:relative;top:0}}
+    @media(max-width:700px){.cyl-wrap{height:285px}.cyl-ring{height:230px}.cyl-stage.is-portrait .cyl-wrap{height:380px}.cyl-stage.is-portrait .cyl-ring{width:min(210px,62vw);height:345px}.cyl-face .cyl-zoom{opacity:1;transform:none}}
+    .row{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px 40px;padding:26px 0;border-top:1px solid var(--line)}
+    .row h3{font-size:1.5rem;line-height:1.15}
+    .exp-meta{display:block;font-size:.82rem;font-weight:700;color:var(--acc);margin-bottom:6px;letter-spacing:.02em}
+    .exp-list{list-style:none;display:flex;flex-direction:column;gap:8px;color:var(--mute);font-size:.96rem;line-height:1.55}
+    .exp-list li{position:relative;padding-left:16px}
+    .exp-list li::before{content:"";position:absolute;left:0;top:.62em;width:6px;height:1px;background:var(--acc)}
+    .exp-list strong{color:var(--fg)}
+    canvas{display:block;width:100%;height:260px;touch-action:pan-y}
+    #menu .tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;background:#1c1c1c;border-radius:14px;padding:4px;margin-bottom:12px}
+    #menu .tabs button{font-size:.9rem;padding:7px 0;border-radius:10px;text-align:center}
+    #menu .tabs button[aria-pressed=true]{background:#f5f5f3;color:#000;font-weight:700}
+    .pane{font-size:.95rem}.pane p{margin:10px 0}.pane small{display:block;color:#a19e9b;font-size:.78rem}
+    #menu .item{font-size:1rem;padding:8px 0;border-top:1px solid #ffffff17}
+    .who{display:flex;gap:12px;align-items:center}.who>b{width:46px;height:46px;border-radius:14px;background:#c8f169;color:#000;display:grid;place-items:center}
+    #role{position:relative;z-index:1;font-size:clamp(2.4rem,8.5vw,6.4rem);min-height:2.1em;display:flex;align-items:flex-end;justify-content:center;margin-top:auto}
+    #role span{display:inline-flex;flex-direction:column;align-items:center}
+    #role .rl{display:flex;justify-content:center;flex-wrap:wrap;line-height:1}
+    #role .slot-col{display:inline-block;height:1em;overflow:hidden;line-height:1}
+    #role .slot-strip{display:flex;flex-direction:column;will-change:transform;transition:transform .85s cubic-bezier(.16,1,.3,1)}
+    #role .slot-strip i{font-style:normal;display:block;height:1em;line-height:1}
+    .eq{display:flex;align-items:flex-end;gap:2px;height:13px;flex:none}
+    .eq i{width:2px;height:100%;border-radius:1px;background:#f5f5f3;transform-origin:bottom;animation:eq .9s ease-in-out infinite alternate}
+    .eq i:nth-child(2){background:#8f8c88;animation-duration:.6s;animation-delay:-.4s}
+    .eq i:nth-child(3){animation-duration:1.1s;animation-delay:-.7s}
+    .eq i:nth-child(4){background:#8f8c88;animation-duration:.75s;animation-delay:-.2s}
+    @keyframes eq{from{transform:scaleY(.2)}to{transform:scaleY(1)}}
+    @media(prefers-reduced-motion:reduce){.eq i{animation:none;transform:scaleY(.6)}}
+    #intro{position:fixed;inset:0;z-index:100;background:#0e0d0d;display:grid;place-items:center;overflow:hidden;transition:opacity .45s ease}
+    #intro.done{opacity:0;pointer-events:none}
+    .intro-ball{width:76px;height:76px;border-radius:50%;background:#f5f5f3;color:#161515;display:grid;place-items:center;font-family:'Space Grotesk',sans-serif;font-size:2.1rem;font-weight:700;letter-spacing:-.04em;box-shadow:0 18px 50px rgba(0,0,0,.55);animation:ballHop 1.35s cubic-bezier(.28,.84,.42,1) forwards;will-change:transform}
+    .intro-ball span{transition:opacity .22s ease}
+    #intro.expand .intro-ball{animation:none;transform:scale(42);background:var(--bg);transition:transform .68s cubic-bezier(.7,0,.2,1),background-color .4s ease}
+    #intro.expand .intro-ball span{opacity:0}
+    @keyframes ballHop{
+      0%{transform:translateY(-54vh) scale(.94,1.08)}
+      28%{transform:translateY(0) scale(1.18,.82)}
+      44%{transform:translateY(-115px) scale(.95,1.06)}
+      58%{transform:translateY(0) scale(1.1,.9)}
+      68%{transform:translateY(-36px) scale(.98,1.03)}
+      78%{transform:translateY(0) scale(1.04,.96)}
+      86%,100%{transform:translateY(0) scale(1,1)}
+    }
+    @media(prefers-reduced-motion:reduce){#intro{display:none}}
+    #goo{position:fixed;inset:0;pointer-events:none;z-index:30;mix-blend-mode:difference;filter:url(#gf);opacity:0;transition:opacity .3s}
+    #goo b{position:absolute;left:0;top:0;border-radius:50%;background:#fff}
+    .hero{position:relative;isolation:isolate}
+    #thread{position:absolute;top:0;left:0;width:100%;z-index:-1;pointer-events:none;overflow:hidden}
+    #thread path{fill:none;stroke:var(--fg);stroke-linecap:round;stroke-linejoin:round}
+    #ghost{opacity:.05;stroke-width:1}#ink{opacity:.24;stroke-width:1.6}#tip{fill:var(--acc)}
+    #notes text{font:500 21px Caveat,cursive;fill:var(--fg);opacity:0;transition:opacity .6s}#notes text.on{opacity:.42}
+    .hero{max-width:none;padding-left:4vw;padding-right:4vw}
+    .side{position:absolute;bottom:84px;width:min(300px,26vw);text-align:left}
+    .side.l{left:4vw}.side.r{right:4vw}
+    .side.l p{font-size:1.45rem;line-height:1.3;margin-bottom:12px}
+    .side.r a{display:block;text-decoration:none;padding:12px 0;border-top:1px solid var(--line);transition:padding .3s}
+    .side.r a:hover{padding-left:8px}.side.r b{display:block;font-size:1.6rem;line-height:1.1}.side.r span{color:var(--mute);font-size:.9rem}
+    @media(max-width:899px){.side{position:static;width:100%;max-width:360px;margin-top:28px}}
+    .connect-grid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:36px 48px;margin:28px 0 44px;padding:32px;border:1px solid var(--line);border-radius:18px;background:var(--card)}
+    .connect-info{display:flex;flex-direction:column;justify-content:space-between;gap:24px}
+    .connect-list{display:flex;flex-direction:column}
+    .connect-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 0;border-top:1px solid var(--line);font-size:.95rem}
+    .connect-row:last-child{border-bottom:1px solid var(--line)}
+    .connect-row small{color:var(--mute);font-size:.76rem;text-transform:uppercase;letter-spacing:.08em}
+    .connect-row a,.connect-row button{font-weight:700;text-decoration:none}
+    .connect-row a:hover,.connect-row button:hover{color:var(--acc)}
+    .connect-form{display:flex;flex-direction:column;gap:14px}
+    .connect-field{display:flex;flex-direction:column;gap:6px}
+    .connect-field label{font-size:.76rem;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--mute)}
+    .connect-field input,.connect-field select,.connect-field textarea{width:100%;padding:11px 14px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--fg);font:inherit;font-size:.95rem;transition:border-color .2s}
+    .connect-field input:focus,.connect-field select:focus,.connect-field textarea:focus{outline:none;border-color:var(--acc)}
+    .connect-field textarea{min-height:105px;resize:vertical}
+    .connect-submit{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 20px;border-radius:10px;background:var(--fg);color:var(--bg);font-weight:700;font-size:.95rem;transition:transform .2s,background .2s}
+    .connect-submit:hover{background:var(--acc);color:#161515;transform:translateY(-1px)}
+    .connect-status{font-size:.85rem;color:var(--acc);min-height:1.2em}
+    @media(max-width:820px){.connect-grid{grid-template-columns:1fr;padding:22px}}
+  </style>
+  <script type="module" crossorigin src="/assets/index-xBtzK1Jf.js"></script>
+  <link rel="stylesheet" crossorigin href="/assets/index-CZXi1Vra.css">
+</head>
+<body>
+
+<div id="intro" aria-hidden="true" title="Click to skip"><div class="intro-ball"><span>H</span></div></div>
+
+<svg id="thread" aria-hidden="true"><path id="ghost"/><path id="ink"/><g id="notes"></g><circle id="tip" r="5"/></svg>
+<nav id="isle" aria-label="Main">
+  <div class="bar"><span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span id="label" aria-live="polite">Hardik</span><button id="theme" aria-label="Switch theme">◐</button><button id="more" aria-label="Menu" aria-expanded="false">•••</button></div>
+  <div id="menu">
+    <div class="tabs"><button aria-pressed="true" data-t="0">About me</button><button aria-pressed="false" data-t="1">Works</button><button aria-pressed="false" data-t="2">Connect</button></div>
+    <div class="pane"><div class="who"><b>HP</b><span>Hardik Patel<br><small>B.Tech AI &amp; Data Science, final year</small></span></div><p>I dig into why people do what they do, then build and test something around it.</p><a class="item" href="#about">More about me</a><a class="item" href="#experience">Experience</a></div>
+    <div class="pane" hidden><a class="item" data-w="0" href="#work">Mindle<small>Live daily thinking game</small></a><a class="item" data-w="1" href="#work">Research Intern (Lead) @ DRDO<small>Bird vs. drone AI research</small></a><a class="item" data-w="2" href="#work">Main Kavi Nahi<small>0 → 2K followers · 14L+ views</small></a><a class="item" data-w="3" href="#work">Case Studies<small>Strategy &amp; product tear-downs</small></a><a class="item" data-w="4" href="#work">DarkLens<small>Explainable AI · Dark patterns</small></a></div>
+    <div class="pane" hidden><p class="live">● Open to APM roles</p><a class="item" href="https://www.linkedin.com/in/hardik-patel2129/" target="_blank" rel="noopener">LinkedIn<small>hardik-patel2129</small></a><a class="item" href="https://github.com/hardikpatel29" target="_blank" rel="noopener">GitHub<small>hardikpatel29</small></a><a class="item" href="https://instagram.com/mainkavinhi" target="_blank" rel="noopener">Instagram<small>@mainkavinhi</small></a><a class="item" href="https://playmindle.com" target="_blank" rel="noopener">Play Mindle<small>playmindle.com</small></a><a class="item" href="#contact">Say hello</a></div>
+  </div>
+</nav>
+
+<section class="hero" data-name="Hardik">
+  <h1 id="role" aria-label="Growth Strategist, Product Manager, Associate Product Manager, Technical Product Manager"><span aria-hidden="true">GROWTH<br>STRATEGIST</span></h1>
+  <div class="mono mono-ghost" id="heroSlot" aria-hidden="true"><img src="/profile.jpg" alt=""></div>
+  <div class="side l"><p>I turn messy user problems into decisions worth shipping.</p><span class="m">Research, prioritise, ship, measure.</span></div>
+  <div class="side r"><a href="https://playmindle.com" target="_blank" rel="noopener"><b>Live</b><span>Mindle, a daily thinking game</span></a><a href="#experience"><b>5 → 40+</b><span>teams at Code Kumbh hackathon</span></a><a href="#work"><b>98.7%</b><span>YOLOv11 mAP50 at DRDO SAG</span></a></div>
+  <div class="foot"><span>©2026</span><span>{ research, decide, ship }</span></div>
+</section>
+
+<div class="mono" id="heroPhoto"><img src="/profile.jpg" alt="Hardik Patel"></div>
+
+<section id="about" class="about" data-name="About">
+  <div class="about-l">
+    <p class="m" style="margin-bottom:6px;font-weight:700">Hi, I’m</p>
+    <h2>Hardik.</h2>
+    <p class="about-role">Aspiring Product Manager &amp; Growth Strategist</p>
+    <p class="m">Final-year B.Tech, AI &amp; Data Science, Jabalpur Engineering College</p>
+  </div>
+  <div class="about-slot" id="aboutSlot" aria-hidden="true"></div>
+  <div class="about-r">
+    <h3>Thinking beyond the obvious.</h3>
+    <div class="about-copy">
+      <p>I work at the intersection of <strong>product, growth, and user behaviour</strong> — figuring out what makes people click, stay, share, and come back.</p>
+      <p>I like taking an idea from <strong>“what if?” to something real</strong>, then using data, experiments, and user behaviour to figure out what to do next. From growing an audience from 0 → 2,000 to building and launching my own product, I’ve learned that good ideas are only half the job. The other half is getting people to care.</p>
+      <p>I’m interested in products that solve real problems, growth loops that actually make sense, and the small details that can turn a good experience into a habit.</p>
+      <p class="about-mantra">Think. Build. Test. Grow. Repeat.</p>
+    </div>
+    <a class="cta" href="#work">See my work</a>
+  </div>
+</section>
+
+<section id="work" data-name="Work">
+  <h2>Selected work</h2><p class="m">Open a folder to read the problem and the call I made.</p>
+  <div class="folders" id="folders"></div>
+</section>
+<dialog id="case" aria-labelledby="ct"><div class="dlg-inner"><div id="body"></div><button class="cta" onclick="this.closest('dialog').close()">Close</button></div></dialog>
+<dialog id="lightbox" aria-label="Screenshot preview">
+  <div class="lb-box">
+    <img id="lbImg" src="" alt="">
+    <div class="lb-bar">
+      <span><b id="lbCap"></b> · <span id="lbCount"></span></span>
+      <div class="cyl-btns">
+        <button type="button" class="cyl-btn" id="lbPrev">← Prev</button>
+        <button type="button" class="cyl-btn" id="lbNext">Next →</button>
+        <button type="button" class="cyl-btn" id="lbClose">Close ✕</button>
+      </div>
+    </div>
+  </div>
+</dialog>
+
+<section id="experience" data-name="Experience" style="max-width:none;padding:0;background:#000">
+  <div id="exp-root"></div>
+</section>
+
+<section id="contact" data-name="Contact">
+  <h2>Let’s connect.</h2>
+  <p class="m">Open to Associate Product Manager &amp; Growth roles, product teardowns, or building something new.</p>
+
+  <div class="connect-grid">
+    <div class="connect-info">
+      <div>
+        <p class="live" style="margin-top:0;margin-bottom:12px">● Open to APM &amp; Growth roles</p>
+        <p style="font-size:1.15rem;line-height:1.45;color:var(--fg)">Have a product problem worth solving, or want to talk through any of the case studies?</p>
+      </div>
+
+      <div class="connect-list">
+        <div class="connect-row">
+          <small>Gmail</small>
+          <div style="display:flex;align-items:center;gap:10px">
+            <span id="emailDisplay" class="m">[Add your Gmail in CONTACT_EMAIL]</span>
+            <button type="button" id="copyEmailBtn" style="font-size:.78rem;padding:4px 9px;border:1px solid var(--line);border-radius:999px">Copy</button>
+          </div>
+        </div>
+        <div class="connect-row">
+          <small>Location</small>
+          <span>Jabalpur, India</span>
+        </div>
+        <div class="connect-row">
+          <small>Instagram</small>
+          <a href="https://instagram.com/mainkavinhi" target="_blank" rel="noopener">@mainkavinhi ↗</a>
+        </div>
+        <div class="connect-row">
+          <small>Product</small>
+          <a href="https://playmindle.com" target="_blank" rel="noopener">playmindle.com ↗</a>
+        </div>
+        <div class="connect-row">
+          <small>LinkedIn</small>
+          <span id="linkedinSlot" class="m">[Add LinkedIn URL]</span>
+        </div>
+        <div class="connect-row">
+          <small>GitHub</small>
+          <span id="githubSlot" class="m">[Add GitHub URL]</span>
+        </div>
+      </div>
+    </div>
+
+    <form class="connect-form" id="connectForm">
+      <div class="connect-field">
+        <label for="cfName">Your name</label>
+        <input id="cfName" name="name" type="text" required placeholder="Alex Rivera">
+      </div>
+      <div class="connect-field">
+        <label for="cfEmail">Your email</label>
+        <input id="cfEmail" name="email" type="email" required placeholder="alex@company.com">
+      </div>
+      <div class="connect-field">
+        <label for="cfTopic">Topic</label>
+        <select id="cfTopic" name="topic">
+          <option value="APM Role / Opportunity">APM Role / Opportunity</option>
+          <option value="Product / Growth Collaboration">Product / Growth Collaboration</option>
+          <option value="Feedback on Case Study">Feedback on Case Study</option>
+          <option value="Just Saying Hello">Just Saying Hello</option>
+        </select>
+      </div>
+      <div class="connect-field">
+        <label for="cfMsg">Message</label>
+        <textarea id="cfMsg" name="message" required placeholder="Tell me what you're working on..."></textarea>
+      </div>
+      <button type="submit" class="connect-submit" id="cfSubmit">Send message →</button>
+      <p class="connect-status" id="cfStatus" role="status" aria-live="polite"></p>
+    </form>
+  </div>
+
+  <p class="m" style="margin-bottom:8px">You’re one of many users. Thanks for being a curious one — move across the crowd.</p>
+  <canvas id="dots" role="img" aria-label="A crowd of dots spelling HARDIK"></canvas>
+  <div class="foot"><a href="mailto:hardikp2921@gmail.com">hardikp2921@gmail.com</a><a href="https://www.linkedin.com/in/hardik-patel2129/" target="_blank" rel="noopener">LinkedIn</a><a href="https://github.com/hardikpatel29" target="_blank" rel="noopener">GitHub</a><a href="https://instagram.com/mainkavinhi" target="_blank" rel="noopener">Instagram</a><a href="https://playmindle.com" target="_blank" rel="noopener">Mindle</a><a href="#">Back to top</a></div>
+</section>
+
+<script>
+const $=id=>document.getElementById(id),root=document.documentElement,isle=$('isle'),more=$('more'),label=$('label');
+// Contact configuration — plug in your real Gmail, LinkedIn, and GitHub URLs
+const CONTACT_EMAIL='hardikp2921@gmail.com';
+const LINKEDIN_URL='https://www.linkedin.com/in/hardik-patel2129/';
+const GITHUB_URL='https://github.com/hardikpatel29';
+if(CONTACT_EMAIL){
+ $('emailDisplay').innerHTML=`<a href="mailto:${CONTACT_EMAIL}">${CONTACT_EMAIL}</a>`;
+}
+if(LINKEDIN_URL){
+ $('linkedinSlot').outerHTML=`<a href="${LINKEDIN_URL}" target="_blank" rel="noopener">LinkedIn ↗</a>`;
+}
+if(GITHUB_URL){
+ $('githubSlot').outerHTML=`<a href="${GITHUB_URL}" target="_blank" rel="noopener">GitHub ↗</a>`;
+}
+$('copyEmailBtn')?.addEventListener('click',async()=>{
+ if(!CONTACT_EMAIL){$('cfStatus').textContent='Add your Gmail in CONTACT_EMAIL inside index.html to enable copy & direct send.';return}
+ try{await navigator.clipboard.writeText(CONTACT_EMAIL);label.textContent='Email copied';setTimeout(()=>label.textContent=current,1600);$('cfStatus').textContent='Gmail copied to clipboard.'}catch{$('cfStatus').textContent=CONTACT_EMAIL}
+});
+$('connectForm')?.addEventListener('submit',async e=>{
+ e.preventDefault();
+ const status=$('cfStatus'),btn=$('cfSubmit');
+ if(!CONTACT_EMAIL){
+  status.textContent='Please set your Gmail in CONTACT_EMAIL (index.html) to activate direct email sending.';
+  return;
+ }
+ const name=$('cfName').value.trim(),email=$('cfEmail').value.trim(),topic=$('cfTopic').value,message=$('cfMsg').value.trim();
+ btn.disabled=true;btn.textContent='Sending...';status.textContent='';
+ try{
+  const res=await fetch(`https://formsubmit.co/ajax/${encodeURIComponent(CONTACT_EMAIL)}`,{
+   method:'POST',
+   headers:{'Content-Type':'application/json','Accept':'application/json'},
+   body:JSON.stringify({name,email,_subject:`Portfolio: ${topic} from ${name}`,topic,message})
+  });
+  if(!res.ok)throw new Error('Request failed');
+  status.textContent='Message sent to Gmail. Thanks for reaching out!';
+  e.target.reset();
+ }catch{
+  const mailto=`mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(`${topic} — ${name}`)}&body=${encodeURIComponent(`From: ${name} (${email})\n\n${message}`)}`;
+  window.location.href=mailto;
+  status.textContent='Opened your email app to complete sending.';
+ }finally{
+  btn.disabled=false;btn.textContent='Send message →';
+ }
+});
+const intro=$('intro');
+if(intro){
+ const skip=()=>{intro.classList.add('expand','done');setTimeout(()=>intro.remove(),480)};
+ if(matchMedia('(prefers-reduced-motion:reduce)').matches){intro.remove()}
+ else{
+  const t1=setTimeout(()=>{intro.classList.add('expand')},1420);
+  const t2=setTimeout(()=>{intro.classList.add('done')},1880);
+  const t3=setTimeout(()=>{intro.remove()},2350);
+  intro.onclick=()=>{clearTimeout(t1);clearTimeout(t2);clearTimeout(t3);skip()};
+ }
+}
+const mindleSlides=[
+ ['/Mindle%20Main.png','Home'],
+ ['/Mindle%201.png','Prompt 01'],
+ ['/Mindle%202.png','Prompt 02'],
+ ['/Mindle%204.png','Outcome'],
+ ['/Mindle%20numbers.png','10-Day Numbers']
+];
+const drdoSlides=[
+ ['/DRDO1.jpg','Evaluation 01'],
+ ['/DRDO2.jpg','Evaluation 02'],
+ ['/DRDO3.jpg','Evaluation 03']
+];
+const mknSlides=[
+ ['/MKN%205.jpg','14L+ Monthly Views · 94% Non-Followers'],
+ ['/MKN%202.jpg','1.42M Views · Overthink'],
+ ['/MKN%203.jpg','714K Views · 27.3% Skip Rate'],
+ ['/MKN%201.jpg','625K Views · 20s Avg Watch'],
+ ['/MKN%204.jpg','216K Views · 384 Follows']
+];
+const baccaSlides=[
+ ['/bacca-ooh.jpg','Original OOH Concept · Metro Ad'],
+ ['/bacca-stats.png','LinkedIn Discovery · 978 Impressions (83% Out-of-Network)']
+];
+const cylHTML=`<div class="cyl-stage" id="cylStage">
+ <div class="cyl-wrap"><div class="cyl-ring" id="cylRing"></div></div>
+ <div class="cyl-ctrl">
+  <div class="cyl-btns"><button type="button" class="cyl-btn" id="cylPrev" aria-label="Previous screenshot">← Prev</button><button type="button" class="cyl-btn" id="cylNext" aria-label="Next screenshot">Next →</button></div>
+  <div class="cyl-dots" id="cylDots"></div>
+ </div>
+</div>`;
+const mindleBody=`
+<h3 id="ct">Mindle — <em>You aren’t that unique. Are you?</em></h3>
+<a class="case-link" href="https://playmindle.com" target="_blank" rel="noopener">playmindle.com ↗</a>
+<div class="case-split">
+ ${cylHTML}
+ <div class="case-copy">
+  <p>I built Mindle because I wanted to see if a simple question could become a daily habit.</p>
+  <p>It’s a tiny social thinking game where you answer two oddly specific questions, then find out whether your brain was <em>painfully predictable</em> or somehow managed to surprise everyone else.</p>
+  <p>I took it from idea to <strong>live product in 10 days</strong> — product concept, UX, frontend, backend, database, analytics, moderation, deployment, domain, SEO, and the bits nobody puts in the screenshot.</p>
+  <p>But the fun part wasn’t shipping it. It was watching what happened after people actually used it.</p>
+  <p>In the first 10 days, Mindle saw <strong>106 visitors</strong>, with <strong>37.7% converting into players</strong>, <strong>87.5% completing the gameplay flow</strong>, <strong>28.9% sharing their results</strong>, and <strong>42.1% Day-7 retention</strong>.</p>
+  <p>The numbers also gave me something better than compliments: things to fix.</p>
+  <p>The biggest drop happens before people start playing, while users who enter the game tend to stick through the experience. So the next growth problem isn’t <em>“make the game bigger”</em> — it’s <em>“make more people curious enough to press Play.”</em></p>
+  <p>That’s the part I enjoyed most: <strong>build → ship → measure → question the numbers → change the product → repeat.</strong></p>
+  <p>Mindle is small. That’s intentional. It gave me a playground to actually practice product thinking instead of writing a 40-slide PRD about a product that doesn’t exist.</p>
+ </div>
+</div>`;
+const drdoBody=`
+<h3 id="ct">Research Intern (Lead) @ DRDO — <em>Three models. 7,255 images. One decision to make.</em></h3>
+<div class="case-split">
+ ${cylHTML}
+ <div class="case-copy">
+  <p><strong>Three models. 7,255 images. One decision to make.</strong></p>
+  <p>Led a research team evaluating <strong>YOLOv8, YOLOv11 and RT-DETR</strong> for aerial threat detection, comparing their performance and practical trade-offs to identify the strongest approach.</p>
+  <p><strong>98.7% mAP50 — YOLOv11</strong> · <strong>98.4% — YOLOv8</strong> · <strong>96.6% — RT-DETR</strong></p>
+  <p>Beyond the numbers, I coordinated the experimentation, analysis and final reporting, while troubleshooting issues that came up during evaluation. The project was delivered <strong>one week ahead of schedule</strong>.</p>
+  <p><strong>Research → Compare → Decide → Deliver.</strong></p>
+ </div>
+</div>`;
+const mknBody=`
+<h3 id="ct">Main Kavi Nahi — <em>0 → 2K followers. Then things got weird.</em></h3>
+<a class="case-link" href="https://instagram.com/mainkavinhi" target="_blank" rel="noopener">@mainkavinhi ↗</a>
+<div class="case-split">
+ ${cylHTML}
+ <div class="case-copy">
+  <p><strong>Started with 0 followers. Then I started figuring out what makes people stop scrolling.</strong></p>
+  <p>I built <em>Main Kavi Nahi</em>, a Hindi/Urdu storytelling page, from <strong>0 → 2,000 followers in 2 months</strong> by treating content less like “posting” and more like a growth problem.</p>
+  <p>I experimented with <strong>hooks, opening frames, pacing and formats</strong>, using audience behaviour as the feedback loop. In 10 days, the skip rate dropped from <strong>80% → 15%</strong>, while views jumped <strong>10× in a week</strong>.</p>
+  <p>Then things got a little ridiculous.</p>
+  <p>A handful of formats started breaking out — individual reels crossed <strong>625K, 714K and 1.4M views</strong>, with one month reaching <strong>14L+ views</strong> and <strong>94% of those views coming from non-followers</strong>.</p>
+  <p>Across 45 days, I produced <strong>10 high-performing reels</strong>, averaging <strong>1.5M+ monthly views</strong> over the following three months.</p>
+  <p>The real win wasn’t the views. It was figuring out <strong>why certain ideas travelled further than others — and then doing more of that on purpose.</strong></p>
+  <p><strong>Hook → Test → Learn → Scale.</strong></p>
+ </div>
+</div>`;
+let cylTimer=0,cylStep=0,lbIdx=0,fromPop=false,activeSlides=mindleSlides,activeTitle='Mindle';
+function openLightbox(idx){
+ const lb=$('lightbox'),n=activeSlides.length;
+ lbIdx=((idx%n)+n)%n;
+ const [src,cap]=activeSlides[lbIdx];
+ $('lbImg').src=src;$('lbImg').alt=`${activeTitle} — ${cap}`;
+ $('lbCap').textContent=cap;$('lbCount').textContent=`${lbIdx+1} / ${n}`;
+ if(!lb.open){history.pushState({modal:'lightbox'},'');lb.showModal()}
+}
+function closeLightbox(){const lb=$('lightbox');if(lb.open)lb.close()}
+$('lightbox').onclose=()=>{if(!fromPop&&history.state?.modal==='lightbox')history.back()};
+$('lbClose').onclick=closeLightbox;
+$('lbPrev').onclick=e=>{e.stopPropagation();openLightbox(lbIdx-1)};
+$('lbNext').onclick=e=>{e.stopPropagation();openLightbox(lbIdx+1)};
+$('lightbox').onclick=e=>{if(e.target===$('lightbox'))closeLightbox()};
+function initCylinder(slides,title,isPortrait=false){
+ activeSlides=slides;activeTitle=title;
+ clearInterval(cylTimer);
+ const ring=$('cylRing'),dots=$('cylDots'),stage=$('cylStage');
+ if(!ring||!dots||!stage)return;
+ stage.classList.toggle('is-portrait',isPortrait);
+ const n=slides.length;
+ const render=()=>{
+  const active=((cylStep%n)+n)%n;
+  const stepX=isPortrait?(innerWidth<900?115:145):(innerWidth<900?150:190);
+  [...ring.children].forEach((f,i)=>{
+   let off=i-active;
+   if(off>n/2)off-=n;
+   if(off<-n/2)off+=n;
+   const abs=Math.abs(off);
+   const tx=off*stepX;
+   const tz=off===0?110:-abs*115;
+   const ry=-off*22;
+   const rz=off*3.5;
+   const sc=off===0?1:Math.max(.68,1-abs*.14);
+   f.style.zIndex=String(20-abs);
+   f.style.transform=`translate3d(${tx}px,0,${tz}px) rotateY(${ry}deg) rotateZ(${rz}deg) scale(${sc})`;
+   f.classList.toggle('is-active',off===0);
+  });
+  [...dots.children].forEach((d,i)=>d.classList.toggle('on',i===active));
+ };
+ ring.innerHTML='';dots.innerHTML='';
+ slides.forEach(([src,cap],i)=>{
+  const face=document.createElement('div');face.className=`cyl-face${isPortrait?' is-portrait':''}`;
+  face.innerHTML=`<img src="${src}" alt="${title} — ${cap}" loading="lazy"><span>${cap}</span><em class="cyl-zoom">Expand ↗</em>`;
+  face.onclick=()=>{
+   const active=((cylStep%n)+n)%n;
+   if(i===active){openLightbox(i)}else{cylStep=i;render()}
+  };
+  ring.append(face);
+  const dot=document.createElement('button');dot.type='button';dot.setAttribute('aria-label',`Show ${cap}`);
+  dot.onclick=()=>{cylStep=i;render()};
+  dots.append(dot);
+ });
+ cylStep=0;render();
+ $('cylPrev').onclick=()=>{cylStep--;render()};
+ $('cylNext').onclick=()=>{cylStep++;render()};
+ let sx=0;
+ stage.onpointerdown=e=>{sx=e.clientX};
+ stage.onpointerup=e=>{const dx=e.clientX-sx;if(Math.abs(dx)>32){cylStep+=dx<0?1:-1;render()}};
+ stage.onpointermove=e=>{
+  if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+  const b=stage.getBoundingClientRect();
+  const nx=((e.clientX-b.left)/b.width-.5)*2;
+  const ny=((e.clientY-b.top)/b.height-.5)*2;
+  ring.style.transform=`rotateX(${(-ny*4.5).toFixed(2)}deg) rotateY(${(nx*6).toFixed(2)}deg)`;
+ };
+ const start=()=>{if(!matchMedia('(prefers-reduced-motion:reduce)').matches){clearInterval(cylTimer);cylTimer=setInterval(()=>{cylStep++;render()},3600)}};
+ stage.onmouseenter=()=>clearInterval(cylTimer);
+ stage.onmouseleave=()=>{ring.style.transform='rotateX(0deg) rotateY(0deg)';start()};
+ addEventListener('resize',render);
+ start();
+}
+const baccaBody=`
+<h3 id="ct">Bacca Bucci — <em>Run Into 2027</em></h3>
+<a class="case-link" href="https://www.linkedin.com/company/baccabucci/" target="_blank" rel="noopener">Bacca Bucci · Offline Retail &amp; Community Growth Concept ↗</a>
+<div class="case-split">
+ ${cylHTML}
+ <div class="case-copy">
+  <p><strong>A new store is great. But how do you make people come back even when they don’t need another pair of shoes?</strong></p>
+  <p>Bacca Bucci’s move into offline retail — with its first exclusive store in Jaipur and its new <em>Culture in Motion</em> identity — created an opportunity to build something beyond just store visits.</p>
+  <p><strong>The Idea: Run Into 2027.</strong> A simple New Year campaign bringing together people who enjoy walking, running, sneakers, and exploring their city — weekend community runs and walks in Jaipur with the store as the meeting point.</p>
+  <p>People sign up via QR code, participate, share their experiences, and get featured on the brand’s social media. Exclusive collection previews, community meet-ups, and small rewards give people a reason to visit again.</p>
+  <p>One campaign connects <strong>local communities, creators, UGC, and actual store footfall</strong> — turning a footwear brand into part of people’s everyday experiences instead of just their shopping lists.</p>
+  <p><strong>LinkedIn Reach Proof:</strong> Shared with an original OOH metro-door ad concept (<em>“Step into a new version of you this New Year”</em>), reaching <strong>978 impressions</strong>, <strong>610 members reached</strong>, and <strong>83% out-of-network discovery</strong>.</p>
+ </div>
+</div>`;
+const caseStudies=[
+ ['The Windows Phone Comeback','Strategy research · NO-GO verdict',null],
+ ['Bacca Bucci · Run Into 2027','Offline retail & OOH campaign · 83% out-of-network',null],
+ ['RISKRING','Razorpay AI Risk Manager Buildathon',[['Problem','Coordinated refund and chargeback abuse can be missed when transactions are judged one by one.'],['Approach','Link customers, devices, orders and payments in a relationship graph to surface abuse clusters.'],['Product call','Explain each risk score and route it to merchant review with supporting evidence.']]],
+ ['Dark Pattern Detection','NLP & UX manipulation audit',[['Problem','Some websites nudge or push users into choices they did not intend to make.'],['Approach','NLP and page-structure analysis that flags manipulative UI patterns in real time.']]]
+];
+const work=[
+['Mindle','Live daily thinking game',null],
+['Research Intern (Lead) @ DRDO','Three models. 7,255 images.',null],
+['Main Kavi Nahi','0 → 2K followers. 14L+ views.',null],
+['Case Studies','4 product & strategy studies',null],
+['DarkLens','Explainable AI · Dark patterns',null]];
+const folderThumbs=[
+ ['/Mindle%201.png','/Mindle%20Main.png','/Mindle%20numbers.png'],
+ ['/DRDO1.jpg','/DRDO2.jpg','/DRDO3.jpg'],
+ ['/MKN%205.jpg','/MKN%202.jpg','/MKN%203.jpg'],
+ null,
+ null
+];
+let csWrap=null;
+work.forEach(([n,s],idx)=>{
+ const b=document.createElement('button');b.className='folder';
+ const pics=folderThumbs[idx];
+ const sheets=pics
+  ? pics.map((src,i)=>`<i class="pic"><img src="${src}" alt="${n} preview ${i+1}" loading="lazy"></i>`).join('')
+  : (idx===3 ? `<i>Windows Phone</i><i>Bacca Bucci</i><i>RISKRING</i>` : idx===4 ? `<i>Rule + NLP + CV</i><i>97.8% F1 · DistilBERT</i><i>Noisy-OR Fusion</i>` : `<i>Problem</i><i>Decision</i><i>Learning</i>`);
+ b.innerHTML=`${sheets}<span class="front"><b>${n}</b><span class="m">${s}</span></span>`;
+ if(idx===3){
+  const wrap=document.createElement('div');wrap.className='folder-wrap';csWrap=wrap;
+  b.setAttribute('aria-expanded','false');
+  const drop=document.createElement('div');drop.className='cs-drop';
+  const inner=document.createElement('div');inner.className='cs-drop-inner';
+  const list=document.createElement('div');list.className='cs-list';
+  caseStudies.forEach(([cn,cs,cparts],cIdx)=>{
+   const item=document.createElement('button');item.type='button';item.className='cs-file';
+   item.innerHTML=`<span><strong>${cn}</strong><span>${cs}</span></span><em>Read →</em>`;
+   item.onclick=()=>{
+    clearInterval(cylTimer);
+    if(cIdx===0 && window.openWindowsPhoneStudy){
+     window.openWindowsPhoneStudy();
+     return;
+    }
+    if(cIdx===1){
+     $('body').innerHTML=baccaBody;$('case').showModal();initCylinder(baccaSlides,'Bacca Bucci');
+     history.pushState({modal:'case'},'');label.textContent=cn;
+     return;
+    }
+    $('body').innerHTML=`<h3 id="ct">${cn}</h3>`+cparts.map(p=>`<h4>${p[0]}</h4><p class="m">${p[1]}</p>`).join('');
+    $('case').showModal();history.pushState({modal:'case'},'');label.textContent=cn;
+   };
+   list.append(item);
+  });
+  inner.append(list);drop.append(inner);wrap.append(b,drop);
+  b.onclick=()=>{
+   const open=!wrap.classList.contains('is-open');
+   wrap.classList.toggle('is-open',open);
+   b.classList.toggle('is-open',open);
+   b.setAttribute('aria-expanded',String(open));
+  };
+  $('folders').append(wrap);
+ }else{
+  b.onclick=()=>{clearInterval(cylTimer);if(idx===0){$('body').innerHTML=mindleBody;$('case').showModal();initCylinder(mindleSlides,'Mindle')}else if(idx===1){$('body').innerHTML=drdoBody;$('case').showModal();initCylinder(drdoSlides,'DRDO')}else if(idx===2){$('body').innerHTML=mknBody;$('case').showModal();initCylinder(mknSlides,'Main Kavi Nahi',true)}else if(idx===4&&window.openDarkLensStudy){window.openDarkLensStudy();return}history.pushState({modal:'case'},'');label.textContent=n};
+  $('folders').append(b);
+ }
+});
+
+let current='Hardik';
+$('case').onclick=e=>{if(e.target===$('case'))$('case').close()};
+$('case').onclose=()=>{clearInterval(cylTimer);label.textContent=current;if(!fromPop&&history.state?.modal==='case')history.back()};
+addEventListener('popstate',()=>{
+ fromPop=true;
+ if($('lightbox').open)$('lightbox').close();
+ else if($('case').open)$('case').close();
+ fromPop=false;
+});
+const set=o=>{isle.classList.toggle('open',o);more.setAttribute('aria-expanded',o)};
+more.onclick=()=>set(!isle.classList.contains('open'));
+addEventListener('click',e=>{if(!isle.contains(e.target)||e.target.closest('#menu a'))set(false)});
+addEventListener('keydown',e=>{
+ if(e.key==='Escape')set(false);
+ if($('lightbox').open){
+  if(e.key==='ArrowLeft')openLightbox(lbIdx-1);
+  if(e.key==='ArrowRight')openLightbox(lbIdx+1);
+ }
+});
+$('theme').onclick=()=>{const l=root.dataset.theme!=='light';root.dataset.theme=l?'light':'dark';label.textContent=l?'Light mode':'Dark mode';setTimeout(()=>label.textContent=current,1400)};
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)label.textContent=current=e.target.dataset.name}),{rootMargin:'-45% 0px -50%'});
+document.querySelectorAll('section').forEach(s=>io.observe(s));
+
+const c=$('dots'),x=c.getContext('2d'),still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+let pts=[],mx=-999,my=-999,on=false;
+function build(){const w=c.clientWidth,h=260;c.width=w;c.height=h;
+ x.font=`700 ${Math.min(w/4,190)}px 'Space Grotesk',sans-serif`;x.textAlign='center';x.textBaseline='middle';x.fillText('HARDIK',w/2,h/2);
+ const d=x.getImageData(0,0,w,h).data,g=w<500?5:8;pts=[];
+ for(let j=0;j<h;j+=g)for(let i=0;i<w;i+=g)if(d[(j*w+i)*4+3]>128)pts.push({hx:i,hy:j,x:Math.random()*w,y:Math.random()*h});draw()}
+function draw(){x.clearRect(0,0,c.width,c.height);const fg=getComputedStyle(root).getPropertyValue('--fg'),r=c.width<500?1.7:2.6;
+ pts.forEach((p,k)=>{if(still){p.x=p.hx;p.y=p.hy}else{const dx=p.x-mx,dy=p.y-my,q=Math.hypot(dx,dy);if(q<60){p.x+=dx/q*6;p.y+=dy/q*6}p.x+=(p.hx-p.x)*.07;p.y+=(p.hy-p.y)*.07}
+ x.fillStyle=k===(pts.length>>1)?'#c8f169':fg;x.beginPath();x.arc(p.x,p.y,k===(pts.length>>1)?r*2.4:r,0,7);x.fill()})}
+function loop(){if(!on)return;draw();requestAnimationFrame(loop)}
+new IntersectionObserver(([e])=>{const was=on;on=e.isIntersecting&&!still;if(on&&!was)loop()}).observe(c);
+c.onpointermove=e=>{const b=c.getBoundingClientRect();mx=e.clientX-b.left;my=e.clientY-b.top};
+c.onpointerleave=()=>{mx=my=-999};
+document.fonts.ready.then(build);addEventListener('resize',build);
+
+// Slot-machine reel headline: cycles every 5 seconds
+const roles=[
+ ['GROWTH','STRATEGIST'],
+ ['PRODUCT','MANAGER'],
+ ['ASSOCIATE','PRODUCT','MANAGER'],
+ ['TECHNICAL','PRODUCT','MANAGER']
+];
+const h=$('role'),reelChars='ABCDEFGHIJKLMNOPQRSTUVWXYZ+';
+let step=0;
+function renderRole(lines,animate){
+ if(!animate||still){
+  h.firstChild.innerHTML=lines.map(l=>`<em class="rl" style="font-style:normal">${l}</em>`).join('');
+  return;
+ }
+ let charIdx=0;
+ h.firstChild.innerHTML=lines.map(line=>{
+  const cols=[...line].map(ch=>{
+   if(ch===' ')return`<span class="slot-col">&nbsp;</span>`;
+   const idx=charIdx++;
+   const r1=reelChars[(idx*7+3)%reelChars.length];
+   const r2=reelChars[(idx*11+5)%reelChars.length];
+   const r3=reelChars[(idx*13+9)%reelChars.length];
+   const delay=idx*26;
+   return`<span class="slot-col"><span class="slot-strip" data-delay="${delay}"><i>${r1}</i><i>${r2}</i><i>${r3}</i><i>${ch}</i></span></span>`;
+  }).join('');
+  return`<em class="rl" style="font-style:normal">${cols}</em>`;
+ }).join('');
+ void h.offsetHeight;
+ h.querySelectorAll('.slot-strip').forEach(s=>{
+  s.style.transitionDelay=s.dataset.delay+'ms';
+  s.style.transform='translateY(-75%)';
+ });
+}
+renderRole(roles[0],false);
+if(!still){
+ setInterval(()=>{
+  step=(step+1)%roles.length;
+  renderRole(roles[step],true);
+ },5000);
+}
+
+// Island tabs and project shortcuts
+const tabs=[...document.querySelectorAll('.tabs button')],panes=document.querySelectorAll('.pane');
+tabs.forEach((t,i)=>t.onclick=()=>tabs.forEach((u,j)=>{u.setAttribute('aria-pressed',i===j);panes[j].hidden=i!==j}));
+document.querySelectorAll('[data-w]').forEach(a=>a.onclick=e=>{e.preventDefault();set(false);e.stopPropagation();if(a.dataset.w==='3')$('work').scrollIntoView({behavior:'smooth'});document.querySelectorAll('.folder')[a.dataset.w].click()});
+
+// Liquid lens: inverts whatever is under the cursor
+if(!still&&matchMedia('(pointer:fine)').matches){
+ document.body.insertAdjacentHTML('beforeend','<svg width="0" height="0" style="position:absolute"><filter id="gf"><feGaussianBlur in="SourceGraphic" stdDeviation="5"/><feColorMatrix values="1 0 0 0 0 0 1 0 0 0 0 0 1 0 0 0 0 0 22 -9"/></filter></svg><div id="goo" aria-hidden="true"></div>');
+ const goo=$('goo'),drops=[64,44,32,24,18].map(d=>{const e=document.createElement('b');e.style.width=e.style.height=d+'px';goo.append(e);return{e,d,x:0,y:0}});
+ let cx=0,cy=0,seen=false;
+ addEventListener('pointermove',e=>{cx=e.clientX;cy=e.clientY;if(!seen){seen=true;drops.forEach(p=>{p.x=cx;p.y=cy})}goo.style.opacity=1});
+ root.addEventListener('pointerleave',()=>goo.style.opacity=0);
+ (function flow(){let x=cx,y=cy;drops.forEach((p,i)=>{const k=i?.32:.2,vx=(x-p.x)*k,vy=(y-p.y)*k;p.x+=vx;p.y+=vy;
+  const s=Math.min(Math.hypot(vx,vy)/60,.45),a=Math.atan2(vy,vx);
+  p.e.style.transform=`translate(${p.x-p.d/2}px,${p.y-p.d/2}px) rotate(${a}rad) scale(${1+s},${1-s*.6})`;x=p.x;y=p.y});
+  requestAnimationFrame(flow)})();
+}
+
+// One line from messy problem to clear path, drawn as you scroll
+const NS='http://www.w3.org/2000/svg',svg=$('thread'),ink=$('ink');let P=[],L=[0];
+const notes=['why though?','talk to 5 users','that was an assumption','where do they drop off?','cut this feature','ship the small one','did they come back?','now measure'];
+function thread(){svg.style.height=0;const W=root.clientWidth,H=$('contact').offsetTop+90;svg.style.height=H+'px';
+ P=[];L=[0];for(let y=innerHeight*.12;y<H;y+=5){const m=Math.max(0,1-y/(H*.62))**1.4,a=y/21,A=Math.min(95,W*.16);
+  const x=W/2+Math.sin(y/330+1.9)*W*.42+m*A*(Math.cos(a)+.6*Math.sin(a*.37));
+  P.push([Math.max(6,Math.min(W-6,x)),y+m*48*Math.sin(a*1.13)]);
+  const n=P.length-1;if(n)L.push(L[n-1]+Math.hypot(P[n][0]-P[n-1][0],P[n][1]-P[n-1][1]))}
+ const d='M'+P.map(p=>p[0].toFixed(1)+' '+p[1].toFixed(1)).join('L');ink.setAttribute('d',d);$('ghost').setAttribute('d',d);
+ $('notes').textContent='';notes.forEach((t,i)=>{const p=P[Math.floor((i+.6)/notes.length*(P.length-1))],left=p[0]<W/2,e=document.createElementNS(NS,'text');
+  e.textContent=t;e.setAttribute('x',p[0]+(left?18:-18));e.setAttribute('y',p[1]);e.setAttribute('text-anchor',left?'start':'end');e.dataset.y=p[1];$('notes').append(e)});
+ draw2()}
+function draw2(){if(!P.length)return;const limit=still?1e9:scrollY+innerHeight*.72;let i=0;while(i<P.length-1&&P[i][1]<limit)i++;
+ const total=L[L.length-1];ink.style.strokeDasharray=total;ink.style.strokeDashoffset=total-L[i];
+ $('tip').setAttribute('cx',P[i][0]);$('tip').setAttribute('cy',P[i][1]);
+ [...$('notes').children].forEach(e=>e.classList.toggle('on',+e.dataset.y<=limit))}
+addEventListener('scroll',draw2,{passive:true});addEventListener('resize',thread);document.fonts.ready.then(thread);
+
+// Sticky portrait: stays pinned in place while Hero -> About scrolls, then releases into About for Works
+const heroPhoto=$('heroPhoto'),heroSlot=$('heroSlot'),aboutSlot=$('aboutSlot');
+let mCache=null;
+function measurePhoto(){
+ if(!heroPhoto||!heroSlot||!aboutSlot)return;
+ const r0=heroSlot.getBoundingClientRect(),r1=aboutSlot.getBoundingClientRect();
+ const sx=scrollX,sy=scrollY;
+ const y0=r0.top+sy,y1=r1.top+sy+(r1.height-r0.height)/2;
+ const vy0=y0; // viewport Y where photo stays pinned (at scrollY=0)
+ const lockY=Math.max(1,y1-vy0);
+ mCache={
+  x0:r0.left+sx,y0,
+  x1:r1.left+sx+(r1.width-r0.width)/2,y1,
+  vy0,lockY,
+  s1:r1.width/r0.width
+ };
+ positionPhoto();
+}
+function positionPhoto(){
+ if(!mCache)return;
+ const {x0,y0,x1,y1,vy0,lockY,s1}=mCache;
+ if(still){
+  heroPhoto.style.transform=`translate3d(${x0.toFixed(1)}px,${y0.toFixed(1)}px,0)`;
+  return;
+ }
+ const p=Math.max(0,Math.min(1,scrollY/lockY));
+ const e=p<.5?2*p*p:1-Math.pow(-2*p+2,2)/2;
+ const x=x0+(x1-x0)*e;
+ const sc=1+(s1-1)*e;
+ const y=scrollY<=lockY ? scrollY+vy0 : y1;
+ heroPhoto.style.transform=`translate3d(${x.toFixed(1)}px,${y.toFixed(1)}px,0) scale(${sc.toFixed(4)})`;
+}
+addEventListener('scroll',positionPhoto,{passive:true});
+addEventListener('resize',measurePhoto);
+addEventListener('load',measurePhoto);
+document.fonts.ready.then(measurePhoto);
+</script>
+<div id="wp-root"></div>
+</body>
+</html>
